@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family:sans-serif; background:#eef2f7; padding:16px; }
+    form { max-width:340px; margin:60px auto; background:white; padding:24px;
+           border-radius:12px; border-top:6px solid #12a58a; display:grid; gap:12px; }
+    input, button { padding:10px; font-size:16px; }
+    button { background:#0e8a73; color:white; border:0; border-radius:8px; }
+  </style>
+</head>
+<body>
+  <form id="form" method="post">
+    <h2>Create Account</h2>
+    <input name="name" placeholder="Full name" required>
+    <input name="email" type="email" placeholder="Email" required>
+    <input name="password" type="password" placeholder="Password" required>
+    <button>Register</button>
+    <p id="msg"></p>
+  </form>
+  <script>
+    const form = document.getElementById("form");
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const res = await fetch("/api/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+      });
+      if (res.ok) {
+        alert(await res.text());
+        location.href = "login.html";
+      } else {
+        document.getElementById("msg").textContent = "Error: " + res.status;
+      }
+    };
+  </script>
+</body>
+</html>

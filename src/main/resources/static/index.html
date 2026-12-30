@@ -1,32 +1,45 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-    </head>
-<body style="font-family:sans-serif;background:#f3f5f9">
-  <h1>WorkSphere</h1>
-  <h3 id="count"></h3>
-  <div style="display:flex;gap:16px;flex-wrap:wrap">
-    <div style="flex:1;min-width:220px"><h3>To Do</h3><div id="TODO"></div></div>
-    <div style="flex:1;min-width:220px"><h3>In Progress</h3><div id="IN_PROGRESS"></div></div>
-    <div style="flex:1;min-width:220px""><h3>Done</h3><div id="DONE"></div></div>
-  </div>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WorkSphere</title>
+  <style>
+    body { margin:0; font-family:sans-serif; background:#f3f5f9; }
+    nav { background:#2e3d5c; color:white; padding:16px; display:flex; gap:20px; flex-wrap:wrap; }
+    nav a { color:white; }
+    main { padding:16px; }
+    .row { display:flex; gap:16px; flex-wrap:wrap; }
+    .box { flex:1; min-width:220px; background:white; padding:16px; border-radius:10px; }
+    .card { border-left:4px solid #1fb597; background:#f3f5f9; padding:10px; }
+  </style>
+</head>
+<body>
+  <nav><b>WorkSphere</b> <span>Dashboard</span> <a href="login.html">Logout</a></nav>
+  <main>
+    <h3 id="count"></h3>
+    <div class="row">
+      <div class="box" id="TODO"><h3>To Do</h3><p class="card">Design login page</p><p class="card">Write API docs</p></div>
+      <div class="box" id="IN_PROGRESS"><h3>In Progress</h3><p class="card">Task API</p></div>
+      <div class="box" id="DONE"><h3>Done</h3><p class="card">GitHub setup</p></div>
+    </div>
+  </main>
   <script>
-    fetch("/api/tasks")
-      .then(res => res.json())
-      .then(tasks => tasks.forEach(t => {
+    function count() {
+      const total = document.querySelectorAll(".card").length;
+      const done = document.querySelectorAll("#DONE .card").length;
+      document.getElementById("count").textContent =
+        `Total: ${total} | Open: ${total - done} | Completed: ${done}`;
+    }
+    count();
+    fetch("/api/tasks").then(res => res.json()).then(tasks => {
+      tasks.forEach(t => {
         const card = document.createElement("p");
+        card.className = "card";
         card.textContent = t.title;
-        card.style = "background:white;padding:12px;border-radius:8px";
         document.getElementById(t.status)?.appendChild(card);
-      }));
-      fetch("/api/tasks")
-  .then(res => res.json())
-  .then(tasks => {
-    const done = tasks.filter(t => t.status === "DONE").length;
-    document.getElementById("count").textContent =
-      `Total: ${tasks.length} | Open: ${tasks.length - done} | Completed: ${done}`;
-  });
+      });
+      count();
+    });
   </script>
 </body>
 </html>

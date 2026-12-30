@@ -11,11 +11,25 @@
   </style>
 </head>
 <body>
-  <form action="index.html">
-    <h2>WorkSphere Login</h2>
-    <input type="email" placeholder="Email" required>
-    <input type="password" placeholder="Password" required>
-    <button>Sign In</button>
-  </form>
+  <form id="form">
+  <h2>WorkSphere Login</h2>
+  <input name="email" type="email" placeholder="Email" required>
+  <input name="password" type="password" placeholder="Password" required>
+  <button>Sign In</button>
+  <a href="register.html">Naya account banao</a>
+</form>
+<script>
+  const form = document.getElementById("form");
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const res = await fetch("/api/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(Object.fromEntries(new FormData(form)))
+    });
+    if (res.ok && await res.json()) location.href = "index.html";
+    else alert("Galat email ya password");
+  };
+</script>
 </body>
 </html>
