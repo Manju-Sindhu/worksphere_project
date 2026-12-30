@@ -3,132 +3,182 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>All Projects - WorkSphere</title>
+<title>WorkSphere</title>
 <style>
   * { box-sizing:border-box; }
   body { margin:0; font-family:"Segoe UI",sans-serif; background:#f8f9fc; color:#14213d; display:flex; min-height:100vh; }
-  svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none; }
   aside { width:220px; flex:none; background:#14264d; color:white; padding:20px 12px; display:flex; flex-direction:column; gap:4px; }
-  .logo { display:flex; gap:10px; align-items:center; font-size:20px; font-weight:700; padding:0 8px 16px; }
-  aside small { color:#9aa8c7; font-size:11px; padding:10px 10px 6px; letter-spacing:.5px; }
-  aside a { display:flex; gap:12px; align-items:center; color:#dbe2f3; text-decoration:none; padding:11px 10px; border-radius:8px; font-size:14px; }
+  aside h2 { margin:0 8px 16px; }
+  aside a { color:#dbe2f3; text-decoration:none; padding:11px 10px; border-radius:8px; }
   aside a.active, aside a:hover { background:#2f62e0; color:white; }
-  .logout { border-top:1px solid #2c3f6b; margin-top:14px; padding-top:14px; }
-  .user { margin-top:auto; display:flex; gap:10px; align-items:center; padding:10px; font-size:13px; }
-  .avatar { width:34px; height:34px; border-radius:50%; background:#dbe2f3; color:#14264d; display:grid; place-items:center; font-weight:700; }
-  main { flex:1; min-width:0; padding:24px; display:flex; flex-direction:column; }
-  .top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
-  h1 { margin:0; font-size:24px; }
-  .sub { margin:6px 0 0; color:#6b7490; font-size:14px; }
-  #add { background:#2f62e0; color:white; border:0; border-radius:8px; padding:11px 18px; cursor:pointer; font-size:14px; }
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:16px; margin:20px 0; }
-  .card { background:white; border:1px solid #e8ebf3; border-radius:10px; padding:18px; display:flex; gap:14px; font-size:13px; }
-  .card i { width:40px; height:40px; border-radius:50%; display:grid; place-items:center; }
-  .card b { display:block; font-size:26px; margin-top:6px; }
-  #search { padding:11px 14px; width:100%; max-width:320px; border:1px solid #dde1ec; border-radius:8px; }
-  .table { overflow-x:auto; margin-top:16px; background:white; border:1px solid #e8ebf3; border-radius:10px; }
-  table { width:100%; border-collapse:collapse; font-size:13px; white-space:nowrap; }
-  th, td { text-align:left; padding:13px 16px; border-bottom:1px solid #eef0f6; }
-  td:first-child { font-weight:600; }
-  .bar { width:130px; height:5px; background:#e6e9f2; border-radius:5px; margin-top:5px; }
-  .bar div { height:100%; background:#2f62e0; border-radius:5px; }
-  .status { padding:5px 12px; border-radius:20px; font-size:12px; }
-  .del { border:0; background:none; cursor:pointer; font-size:18px; }
-  footer { margin-top:auto; padding-top:20px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12px; color:#6b7490; }
-  @media (max-width:700px) { body { flex-direction:column; } aside { width:100%; } .user { margin-top:10px; } main { padding:16px; } }
+  #who { margin-top:auto; padding:10px; font-size:13px; color:#9aa8c7; }
+  main { flex:1; min-width:0; padding:24px; }
+  h1 { margin:0 0 18px; font-size:24px; }
+  .cards, .board { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; margin-bottom:20px; }
+  .card, .col, form.add, .table { background:white; border:1px solid #e8ebf3; border-radius:10px; }
+  .card, .col { padding:16px; }
+  .card b { display:block; font-size:28px; }
+  .task { border-left:4px solid #2f62e0; background:#f3f5f9; padding:10px; margin-top:10px; border-radius:4px; }
+  .task small { display:block; color:#6b7490; margin:4px 0; }
+  form.add { padding:14px; display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px; }
+  input, select { padding:9px; border:1px solid #dde1ec; border-radius:8px; font:inherit; }
+  button { background:#2f62e0; color:white; border:0; border-radius:8px; padding:9px 14px; cursor:pointer; }
+  button.del { background:#d9485f; padding:6px 10px; }
+  .table { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:14px; white-space:nowrap; }
+  th, td { text-align:left; padding:12px 16px; border-bottom:1px solid #eef0f6; }
+  progress { accent-color:#2f62e0; width:110px; }
+  @media (max-width:700px) { body { flex-direction:column; } aside { width:100%; } main { padding:16px; } }
 </style>
 </head>
 <body>
 <aside>
-  <div class="logo"><svg viewBox="0 0 24 24"><path d="M3 8h18v12H3zM8 8V5h8v3M3 13h18"/></svg>WorkSphere</div>
-  <small>ADMIN PANEL</small>
-  <small>MAIN MENU</small>
-  <a href="board.html"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Dashboard</a>
-  <a href="#" class="soon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>All Users</a>
-  <a href="#" class="soon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/></svg>Add User</a>
-  <a href="index.html" class="active"><svg viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></svg>All Projects</a>
-  <a href="#" class="soon"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-4 3-6 7-6M14 18l2 2 4-5"/></svg>Project Assignments</a>
-  <a href="#" class="soon"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg>Roles &amp; Permissions</a>
-  <a href="#" class="soon"><svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-7M2 20h20"/></svg>All Reports</a>
-  <a href="#" id="logout" class="logout"><svg viewBox="0 0 24 24"><path d="M10 4H4v16h6M15 8l4 4-4 4M19 12H9"/></svg>Logout</a>
-  <div class="user"><div class="avatar">A</div><div>Admin</div></div>
+  <h2>💼 WorkSphere</h2>
+  <div id="menu" style="display:contents"></div>
+  <a href="#" id="logout">Logout</a>
+  <div id="who"></div>
 </aside>
-
-<main>
-  <div class="top">
-    <div><h1>All Projects</h1><p class="sub">View and monitor all organization projects.</p></div>
-    <button id="add">+ Add Project</button>
-  </div>
-  <div class="cards" id="cards"></div>
-  <div><input id="search" placeholder="Search project or manager..."></div>
-  <div class="table"><table>
-    <thead><tr><th>Project</th><th>Manager</th><th>Team Size</th><th>Progress</th><th>Status</th><th>Action</th></tr></thead>
-    <tbody id="rows"></tbody>
-  </table></div>
-  <footer><span>&copy; 2026 WorkSphere. All rights reserved.</span><span>Made with ❤️ by WorkSphere Team</span></footer>
-</main>
+<main><h1 id="title"></h1><div id="page"></div></main>
 
 <script>
-  // Abhi ye dummy data hai: [name, manager, team, progress, status]
-  const projects = [
-    ["Website Development", "Rahul", 5, 75, "In Progress"],
-    ["Mobile Application", "Amit", 4, 65, "In Progress"],
-    ["CRM System", "Priya", 6, 30, "On Hold"],
-    ["E-Commerce Platform", "Rohit", 3, 30, "Not Started"],
-    ["HR Management System", "Sneha", 4, 90, "In Progress"],
-    ["Product Management Tool", "Karan", 5, 50, "In Progress"],
-    ["Digital Marketing Platform", "Neha", 3, 10, "Not Started"],
-    ["Inventory Management", "Vikram", 4, 80, "In Progress"]
-  ];
-  const colors = { "In Progress":"#e3f6ea", "On Hold":"#fff1d6", "Not Started":"#eceef4", "Completed":"#e8f0ff" };
-  const folder = '<svg viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></svg>';
+const menus = {
+  ADMIN: ["Dashboard", "Users", "Projects", "Tasks", "Reports"],
+  MANAGER: ["Dashboard", "Projects", "Tasks", "Team", "Reports"],
+  EMPLOYEE: ["Dashboard", "Projects", "Tasks"]
+};
+const names = { TODO: "To Do", IN_PROGRESS: "In Progress", DONE: "Done" };
+let me, users = [], projects = [], tasks = [], reports = [], current = "Dashboard";
 
-  const rows = document.getElementById("rows");
-  const cards = document.getElementById("cards");
-  const search = document.getElementById("search");
+// User ka likha text safe tareeke se dikhane ke liye
+const esc = v => String(v).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const boss = () => me.role !== "EMPLOYEE";
 
-  function show() {
-    const text = search.value.toLowerCase();
-    rows.innerHTML = "";
-    projects.filter(p => (p[0] + " " + p[1]).toLowerCase().includes(text)).forEach(p => {
-      const tr = rows.insertRow();
-      [p[0], p[1], p[2] + " Members"].forEach(v => tr.insertCell().textContent = v);
-      tr.insertCell().innerHTML = `${p[3]}%<div class="bar"><div style="width:${p[3]}%"></div></div>`;
-      tr.insertCell().innerHTML = `<span class="status" style="background:${colors[p[4]]}">${p[4]}</span>`;
-      const del = document.createElement("button");
-      del.className = "del";
-      del.textContent = "⋮";
-      del.title = "Delete";
-      del.onclick = () => {
-        if (confirm(p[0] + " delete karna hai?")) { projects.splice(projects.indexOf(p), 1); show(); }
-      };
-      tr.insertCell().appendChild(del);
-    });
-    const count = s => projects.filter(p => p[4] === s).length;
-    cards.innerHTML = [
-      ["Total Projects", projects.length, "#e8f0ff", "#2f62e0"],
-      ["In Progress", count("In Progress"), "#fff1d6", "#d38b00"],
-      ["Completed", count("Completed"), "#e3f6ea", "#1d9a52"],
-      ["On Hold", count("On Hold"), "#f0eaff", "#7650d8"]
-    ].map(c => `<div class="card"><i style="background:${c[2]};color:${c[3]}">${folder}</i><div>${c[0]}<b>${c[1]}</b></div></div>`).join("");
+async function api(url, method = "GET", body) {
+  const res = await fetch(url, { method, headers: { "Content-Type": "application/json" },
+    body: body && JSON.stringify(body) });
+  if (res.status === 401) { location.href = "login.html"; throw new Error("login"); }
+  if (!res.ok) { alert("Ye nahi ho paya (error " + res.status + ")"); throw new Error(res.status); }
+  const text = await res.text();
+  return text ? JSON.parse(text) : null;
+}
+
+async function load() {
+  me = await api("/api/me");
+  projects = await api("/api/projects");
+  tasks = await api("/api/tasks");
+  if (boss()) {
+    users = await api("/api/users");
+    reports = await api("/api/reports");
   }
+  draw();
+}
 
-  search.oninput = show;
-  document.getElementById("add").onclick = () => {
-    const name = prompt("Project ka naam?");
-    if (name) { projects.push([name, "-", 0, 0, "Not Started"]); show(); }
-  };
-  document.querySelectorAll(".soon").forEach(a => a.onclick = e => {
+// Koi bhi badlav: server ko bhejo, phir data dobara lao
+async function change(url, method, body) {
+  try { await api(url, method, body); } finally { await load(); }
+}
+
+const table = (heads, rows) => `<div class="table"><table><tr>${heads.map(h => `<th>${h}</th>`).join("")}</tr>
+  ${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
+const cards = list => `<div class="cards">${list.map(c => `<div class="card">${c[0]}<b>${c[1]}</b></div>`).join("")}</div>`;
+const options = list => list.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join("");
+const delButton = url => `<button class="del" data-del="${url}">Delete</button>`;
+const statusSelect = t => `<select data-task="${t.id}">${Object.keys(names).map(s =>
+  `<option value="${s}" ${s === t.status ? "selected" : ""}>${names[s]}</option>`).join("")}</select>`;
+const projectName = id => (projects.find(p => p.id === id) || {}).name || "-";
+const userName = id => id === me.id ? me.name : (users.find(u => u.id === id) || {}).name || "-";
+
+const board = () => `<div class="board">${Object.keys(names).map(s => `<div class="col"><b>${names[s]}</b>
+  ${tasks.filter(t => t.status === s).map(t => `<div class="task">${esc(t.title)}
+  <small>${esc(projectName(t.projectId))} | ${esc(userName(t.assigneeId))} | ${esc(t.priority)}
+  ${t.deadline ? " | " + esc(t.deadline) : ""}</small>${statusSelect(t)}</div>`).join("")}</div>`).join("")}</div>`;
+
+const pages = {
+  Dashboard() {
+    const done = tasks.filter(t => t.status === "DONE").length;
+    const today = new Date().toLocaleDateString("en-CA");
+    const late = tasks.filter(t => t.deadline && t.deadline < today && t.status !== "DONE").length;
+    const top = me.role === "ADMIN" ? [["Users", users.length], ["Projects", projects.length]]
+      : me.role === "MANAGER" ? [["My projects", projects.length], ["Overdue", late]]
+      : [["My tasks", tasks.length], ["My projects", projects.length]];
+    return cards([...top, ["Pending", tasks.length - done], ["Completed", done]]) + board();
+  },
+  Users() {
+    return `<form class="add" data-url="/api/users">
+      <input name="name" placeholder="Name" required><input name="email" type="email" placeholder="Email" required>
+      <input name="password" type="password" placeholder="Password" required>
+      <select name="role"><option>EMPLOYEE</option><option>MANAGER</option><option>ADMIN</option></select>
+      <button>+ Add User</button></form>` +
+      table(["Name", "Email", "Role", "Action"], users.map(u => [esc(u.name), esc(u.email),
+        u.id === me.id ? u.role : `<select data-role="${u.id}">${["EMPLOYEE", "MANAGER", "ADMIN"].map(r =>
+          `<option ${r === u.role ? "selected" : ""}>${r}</option>`).join("")}</select>`,
+        u.id === me.id ? "-" : `<button data-edit="${u.id}">Edit</button> ${delButton("/api/users/" + u.id)}`]));
+  },
+  Team() {
+    return table(["Name", "Email"], users.filter(u => u.role === "EMPLOYEE").map(u => [esc(u.name), esc(u.email)]));
+  },
+  Projects() {
+    const managers = users.filter(u => u.role === "MANAGER");
+    const form = !boss() ? "" : `<form class="add" data-url="/api/projects">
+      <input name="name" placeholder="Project name" required>
+      ${me.role === "ADMIN" ? `<select name="managerId" required>${options(managers)}</select>` : ""}
+      <button>+ Add Project</button></form>`;
+    return form + table(["Project", "Manager", "Team", "Progress", "Status", boss() ? "Action" : ""],
+      projects.map(p => [esc(p.name), esc(p.manager), p.team + " Members",
+        `<progress value="${p.progress}" max="100"></progress> ${p.progress}%`, p.status,
+        boss() ? delButton("/api/projects/" + p.id) : ""]));
+  },
+  Tasks() {
+    const form = !boss() ? "" : `<form class="add" data-url="/api/tasks">
+      <input name="title" placeholder="Task" required>
+      <select name="projectId" required>${options(projects)}</select>
+      <select name="assigneeId" required>${options(users.filter(u => u.role === "EMPLOYEE"))}</select>
+      <select name="priority"><option>High</option><option selected>Medium</option><option>Low</option></select>
+      <input name="deadline" type="date"><button>+ Assign Task</button></form>`;
+    return form + table(["Task", "Project", "Employee", "Priority", "Deadline", "Status", boss() ? "Action" : ""],
+      tasks.map(t => [esc(t.title), esc(projectName(t.projectId)), esc(userName(t.assigneeId)),
+        esc(t.priority), esc(t.deadline || "-"), statusSelect(t), boss() ? delButton("/api/tasks/" + t.id) : ""]));
+  },
+  Reports() {
+    return cards([["Projects", projects.length], ["Total tasks", tasks.length]]) +
+      table(["Employee", "Total tasks", "Pending", "Completed"],
+        reports.map(r => [esc(r.name), r.total, r.pending, r.done]));
+  }
+};
+
+function draw() {
+  document.getElementById("menu").innerHTML = menus[me.role].map(m =>
+    `<a href="#" data-page="${m}" class="${m === current ? "active" : ""}">${m}</a>`).join("");
+  document.getElementById("who").textContent = me.name + " (" + me.role + ")";
+  document.getElementById("title").textContent = current;
+  document.getElementById("page").innerHTML = pages[current]();
+}
+
+document.addEventListener("click", async e => {
+  const d = e.target.dataset;
+  if (d.page) { e.preventDefault(); current = d.page; load(); }
+  if (d.del && confirm("Delete karna hai?")) change(d.del, "DELETE");
+  if (d.edit) {
+    const name = prompt("Naya naam?");
+    if (name) change("/api/users/" + d.edit, "PUT", { name });
+  }
+  if (e.target.id === "logout") {
     e.preventDefault();
-    alert("Ye page abhi banana baaki hai");
-  });
-  document.getElementById("logout").onclick = async e => {
-    e.preventDefault();
-    await fetch("/api/logout", { method: "POST" });
+    await api("/api/logout", "POST");
     location.href = "login.html";
-  };
-  fetch("/api/me").then(r => r.text()).then(u => { if (!u) location.href = "login.html"; });
-  show();
+  }
+});
+document.addEventListener("change", e => {
+  const d = e.target.dataset;
+  if (d.task) change("/api/tasks/" + d.task, "PUT", { status: e.target.value });
+  if (d.role) change("/api/users/" + d.role, "PUT", { role: e.target.value });
+});
+document.addEventListener("submit", e => {
+  e.preventDefault();
+  change(e.target.dataset.url, "POST", Object.fromEntries(new FormData(e.target)));
+});
+
+load();
 </script>
 </body>
 </html>

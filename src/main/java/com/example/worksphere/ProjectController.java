@@ -1,47 +1,77 @@
 package com.example.worksphere;
 
-import java.util.ArrayList;
+import com.example.worksphere.Store.Project;
+import com.example.worksphere.Store.Task;
+import com.example.worksphere.Store.User;
+import jakarta.servlet.http.HttpSession;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
 
+// Projects aur reports
 @RestController
-@RequestMapping("/api/projects")
+@RequestMapping("/api")
 public class ProjectController {
 
-    record Project(long id, String name, String manager, int team, int progress, String status) {}
+    record Input(String name, Long managerId) {}
+    record View(long id, String name, String manager, long team, long progress, String status) {}
+    record Report(String name, long total, long pending, long done) {}
 
-    private final List<Project> projects = new ArrayList<>(List.of(
-            new Project(1, "Website Development", "Rahul", 5, 75, "In Progress"),
-            new Project(2, "Mobile Application", "Amit", 4, 65, "In Progress"),
-            new Project(3, "CRM System", "Priya", 6, 30, "On Hold"),
-            new Project(4, "E-Commerce Platform", "Rohit", 3, 30, "Not Started"),
-            new Project(5, "HR Management System", "Sneha", 4, 90, "In Progress"),
-            new Project(6, "Product Management Tool", "Karan", 5, 50, "In Progress"),
-            new Project(7, "Digital Marketing Platform", "Neha", 3, 10, "Not Started"),
-            new Project(8, "Inventory Management", "Vikram", 4, 80, "In Progress")));
+    private final Store store;
 
-    private long nextId = 9;
-
-    @GetMapping
-    public synchronized List<Project> getAll() {
-        return List.copyOf(projects);
+    public ProjectController(Store store) {
+        this.store = store;
     }
 
-    @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public synchronized Project add(@RequestBody Project input) {
-        if (input.name() == null || input.name().isBlank()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Project name zaroori hai");
+    private View view(Project p) {
+        List<Task> list = store.tasks.stream().filter(t -> t.projectId() == p.id()).toList();
+        long done = list.stream().filter(t -> t.status().equals("DONE")).count();
+        long team = list.stream().map(Task::assigneeId).distinct().count();
+        long progress = list.isEmpty() ? 0 : done * 100 / list.size();
+        String status = list.isEmpty() ? "Not Started" : done == list.size() ? "Completed" : "In Progress";
+        String manager = store.users.stream().filter(u -> u.id() == p.managerId())
+                .map(User::name).findFirst().orElse("-");
+        return new View(p.id(), p.name(), manager, team, progress, status);
+    }
+
+    @GetMapping("/projects")
+    public List<View> getAll(HttpSession session) {
+        User me = store.require(session);
+        return store.projects.stream().filter(p -> store.canSee(me, p)).map(this::view).toList();
+    }
+
+    @PostMapping("/projects")
+    public View add(@RequestBody Input in, HttpSession session) {
+        User me = store.require(session, "ADMIN", "MANAGER");
+        if (in.name() == null || in.name().isBlank()) {
+            throw Store.error(HttpStatus.BAD_REQUEST, "Project ka naam zaroori hai");
         }
-        Project project = new Project(nextId++, input.name().trim(), "-", 0, 0, "Not Started");
-        projects.add(project);
-        return project;
+        long managerId = me.role().equals("MANAGER") || in.managerId() == null ? me.id() : in.managerId();
+        Project project = new Project(store.nextId(), in.name(), managerId);
+        store.projects.add(project);
+        return view(project);
     }
 
-    @DeleteMapping("/{id}")
-    public synchronized void delete(@PathVariable("id") long id) {
-        projects.removeIf(p -> p.id() == id);
+    @DeleteMapping("/projects/{id}")
+    public void delete(@PathVariable("id") long id, HttpSession session) {
+        User me = store.require(session, "ADMIN", "MANAGER");
+        if (me.role().equals("MANAGER") && store.project(id).managerId() != me.id()) {
+            throw Store.error(HttpStatus.FORBIDDEN, "Ye aapka project nahi hai");
+        }
+        store.tasks.removeIf(t -> t.projectId() == id);
+        store.projects.removeIf(p -> p.id() == id);
+    }
+
+    // Har employee ke kitne task hain
+    @GetMapping("/reports")
+    public List<Report> reports(HttpSession session) {
+        User me = store.require(session, "ADMIN", "MANAGER");
+        List<Task> visible = store.tasksFor(me);
+        return store.users.stream().filter(u -> u.role().equals("EMPLOYEE")).map(u -> {
+            long total = visible.stream().filter(t -> t.assigneeId() == u.id()).count();
+            long done = visible.stream()
+                    .filter(t -> t.assigneeId() == u.id() && t.status().equals("DONE")).count();
+            return new Report(u.name(), total, total - done, done);
+        }).toList();
     }
 }
