@@ -1,45 +1,134 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WorkSphere</title>
-  <style>
-    body { margin:0; font-family:sans-serif; background:#f3f5f9; }
-    nav { background:#2e3d5c; color:white; padding:16px; display:flex; gap:20px; flex-wrap:wrap; }
-    nav a { color:white; }
-    main { padding:16px; }
-    .row { display:flex; gap:16px; flex-wrap:wrap; }
-    .box { flex:1; min-width:220px; background:white; padding:16px; border-radius:10px; }
-    .card { border-left:4px solid #1fb597; background:#f3f5f9; padding:10px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Projects - WorkSphere</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",sans-serif; background:#f8f9fc; color:#14213d; display:flex; min-height:100vh; }
+  svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+  aside { width:220px; flex:none; background:#14264d; color:white; padding:20px 12px; display:flex; flex-direction:column; gap:4px; }
+  .logo { display:flex; gap:10px; align-items:center; font-size:20px; font-weight:700; padding:0 8px 16px; }
+  aside small { color:#9aa8c7; font-size:11px; padding:10px 10px 6px; letter-spacing:.5px; }
+  aside a { display:flex; gap:12px; align-items:center; color:#dbe2f3; text-decoration:none; padding:11px 10px; border-radius:8px; font-size:14px; }
+  aside a.active, aside a:hover { background:#2f62e0; color:white; }
+  .logout { border-top:1px solid #2c3f6b; margin-top:14px; padding-top:14px; }
+  .user { margin-top:auto; display:flex; gap:10px; align-items:center; padding:10px; font-size:13px; }
+  .avatar { width:34px; height:34px; border-radius:50%; background:#dbe2f3; color:#14264d; display:grid; place-items:center; font-weight:700; }
+  main { flex:1; min-width:0; padding:24px; display:flex; flex-direction:column; }
+  .top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+  h1 { margin:0; font-size:24px; }
+  .sub { margin:6px 0 0; color:#6b7490; font-size:14px; }
+  #add { background:#2f62e0; color:white; border:0; border-radius:8px; padding:11px 18px; cursor:pointer; font-size:14px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:16px; margin:20px 0; }
+  .card { background:white; border:1px solid #e8ebf3; border-radius:10px; padding:18px; display:flex; gap:14px; font-size:13px; }
+  .card i { width:40px; height:40px; border-radius:50%; display:grid; place-items:center; }
+  .card b { display:block; font-size:26px; margin-top:6px; }
+  #search { padding:11px 14px; width:100%; max-width:320px; border:1px solid #dde1ec; border-radius:8px; }
+  .table { overflow-x:auto; margin-top:16px; background:white; border:1px solid #e8ebf3; border-radius:10px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; white-space:nowrap; }
+  th, td { text-align:left; padding:13px 16px; border-bottom:1px solid #eef0f6; }
+  td:first-child { font-weight:600; }
+  .bar { width:130px; height:5px; background:#e6e9f2; border-radius:5px; margin-top:5px; }
+  .bar div { height:100%; background:#2f62e0; border-radius:5px; }
+  .status { padding:5px 12px; border-radius:20px; font-size:12px; }
+  .del { border:0; background:none; cursor:pointer; font-size:18px; }
+  footer { margin-top:auto; padding-top:20px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12px; color:#6b7490; }
+  @media (max-width:700px) { body { flex-direction:column; } aside { width:100%; } .user { margin-top:10px; } main { padding:16px; } }
+</style>
 </head>
 <body>
-  <nav><b>WorkSphere</b> <span>Dashboard</span> <a href="login.html">Logout</a></nav>
-  <main>
-    <h3 id="count"></h3>
-    <div class="row">
-      <div class="box" id="TODO"><h3>To Do</h3><p class="card">Design login page</p><p class="card">Write API docs</p></div>
-      <div class="box" id="IN_PROGRESS"><h3>In Progress</h3><p class="card">Task API</p></div>
-      <div class="box" id="DONE"><h3>Done</h3><p class="card">GitHub setup</p></div>
-    </div>
-  </main>
-  <script>
-    function count() {
-      const total = document.querySelectorAll(".card").length;
-      const done = document.querySelectorAll("#DONE .card").length;
-      document.getElementById("count").textContent =
-        `Total: ${total} | Open: ${total - done} | Completed: ${done}`;
-    }
-    count();
-    fetch("/api/tasks").then(res => res.json()).then(tasks => {
-      tasks.forEach(t => {
-        const card = document.createElement("p");
-        card.className = "card";
-        card.textContent = t.title;
-        document.getElementById(t.status)?.appendChild(card);
-      });
-      count();
+<aside>
+  <div class="logo"><svg viewBox="0 0 24 24"><path d="M3 8h18v12H3zM8 8V5h8v3M3 13h18"/></svg>WorkSphere</div>
+  <small>ADMIN PANEL</small>
+  <small>MAIN MENU</small>
+  <a href="board.html"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Dashboard</a>
+  <a href="#" class="soon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>All Users</a>
+  <a href="#" class="soon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/></svg>Add User</a>
+  <a href="index.html" class="active"><svg viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></svg>All Projects</a>
+  <a href="#" class="soon"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-4 3-6 7-6M14 18l2 2 4-5"/></svg>Project Assignments</a>
+  <a href="#" class="soon"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg>Roles &amp; Permissions</a>
+  <a href="#" class="soon"><svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-7M2 20h20"/></svg>All Reports</a>
+  <a href="#" id="logout" class="logout"><svg viewBox="0 0 24 24"><path d="M10 4H4v16h6M15 8l4 4-4 4M19 12H9"/></svg>Logout</a>
+  <div class="user"><div class="avatar">A</div><div>Admin</div></div>
+</aside>
+
+<main>
+  <div class="top">
+    <div><h1>All Projects</h1><p class="sub">View and monitor all organization projects.</p></div>
+    <button id="add">+ Add Project</button>
+  </div>
+  <div class="cards" id="cards"></div>
+  <div><input id="search" placeholder="Search project or manager..."></div>
+  <div class="table"><table>
+    <thead><tr><th>Project</th><th>Manager</th><th>Team Size</th><th>Progress</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <footer><span>&copy; 2026 WorkSphere. All rights reserved.</span><span>Made with ❤️ by WorkSphere Team</span></footer>
+</main>
+
+<script>
+  // Abhi ye dummy data hai: [name, manager, team, progress, status]
+  const projects = [
+    ["Website Development", "Rahul", 5, 75, "In Progress"],
+    ["Mobile Application", "Amit", 4, 65, "In Progress"],
+    ["CRM System", "Priya", 6, 30, "On Hold"],
+    ["E-Commerce Platform", "Rohit", 3, 30, "Not Started"],
+    ["HR Management System", "Sneha", 4, 90, "In Progress"],
+    ["Product Management Tool", "Karan", 5, 50, "In Progress"],
+    ["Digital Marketing Platform", "Neha", 3, 10, "Not Started"],
+    ["Inventory Management", "Vikram", 4, 80, "In Progress"]
+  ];
+  const colors = { "In Progress":"#e3f6ea", "On Hold":"#fff1d6", "Not Started":"#eceef4", "Completed":"#e8f0ff" };
+  const folder = '<svg viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></svg>';
+
+  const rows = document.getElementById("rows");
+  const cards = document.getElementById("cards");
+  const search = document.getElementById("search");
+
+  function show() {
+    const text = search.value.toLowerCase();
+    rows.innerHTML = "";
+    projects.filter(p => (p[0] + " " + p[1]).toLowerCase().includes(text)).forEach(p => {
+      const tr = rows.insertRow();
+      [p[0], p[1], p[2] + " Members"].forEach(v => tr.insertCell().textContent = v);
+      tr.insertCell().innerHTML = `${p[3]}%<div class="bar"><div style="width:${p[3]}%"></div></div>`;
+      tr.insertCell().innerHTML = `<span class="status" style="background:${colors[p[4]]}">${p[4]}</span>`;
+      const del = document.createElement("button");
+      del.className = "del";
+      del.textContent = "⋮";
+      del.title = "Delete";
+      del.onclick = () => {
+        if (confirm(p[0] + " delete karna hai?")) { projects.splice(projects.indexOf(p), 1); show(); }
+      };
+      tr.insertCell().appendChild(del);
     });
-  </script>
+    const count = s => projects.filter(p => p[4] === s).length;
+    cards.innerHTML = [
+      ["Total Projects", projects.length, "#e8f0ff", "#2f62e0"],
+      ["In Progress", count("In Progress"), "#fff1d6", "#d38b00"],
+      ["Completed", count("Completed"), "#e3f6ea", "#1d9a52"],
+      ["On Hold", count("On Hold"), "#f0eaff", "#7650d8"]
+    ].map(c => `<div class="card"><i style="background:${c[2]};color:${c[3]}">${folder}</i><div>${c[0]}<b>${c[1]}</b></div></div>`).join("");
+  }
+
+  search.oninput = show;
+  document.getElementById("add").onclick = () => {
+    const name = prompt("Project ka naam?");
+    if (name) { projects.push([name, "-", 0, 0, "Not Started"]); show(); }
+  };
+  document.querySelectorAll(".soon").forEach(a => a.onclick = e => {
+    e.preventDefault();
+    alert("Ye page abhi banana baaki hai");
+  });
+  document.getElementById("logout").onclick = async e => {
+    e.preventDefault();
+    await fetch("/api/logout", { method: "POST" });
+    location.href = "login.html";
+  };
+  fetch("/api/me").then(r => r.text()).then(u => { if (!u) location.href = "login.html"; });
+  show();
+</script>
 </body>
 </html>
