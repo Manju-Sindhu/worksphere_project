@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+    </head>
+<body style="font-family:sans-serif;background:#f3f5f9">
+  <h1>WorkSphere</h1>
+  <h3 id="count"></h3>
+  <div style="display:flex;gap:16px;flex-wrap:wrap">
+    <div style="flex:1;min-width:220px"><h3>To Do</h3><div id="TODO"></div></div>
+    <div style="flex:1;min-width:220px"><h3>In Progress</h3><div id="IN_PROGRESS"></div></div>
+    <div style="flex:1;min-width:220px""><h3>Done</h3><div id="DONE"></div></div>
+  </div>
+  <script>
+    fetch("/api/tasks")
+      .then(res => res.json())
+      .then(tasks => tasks.forEach(t => {
+        const card = document.createElement("p");
+        card.textContent = t.title;
+        card.style = "background:white;padding:12px;border-radius:8px";
+        document.getElementById(t.status)?.appendChild(card);
+      }));
+      fetch("/api/tasks")
+  .then(res => res.json())
+  .then(tasks => {
+    const done = tasks.filter(t => t.status === "DONE").length;
+    document.getElementById("count").textContent =
+      `Total: ${tasks.length} | Open: ${tasks.length - done} | Completed: ${done}`;
+  });
+  </script>
+</body>
+</html>
